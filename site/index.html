@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffcd2b">
+  <title>Мои впечатления · Yellow Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./config.js" defer></script>
+  <script src="./form.js?v=3" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap bar">
+    <img class="logo" src="./assets/yellow-club.png" width="460" height="171" alt="Yellow Club">
+    <span class="edition">Дневник впечатлений</span>
+  </div></header>
+  <main class="wrap">
+    <section class="cover" aria-labelledby="title">
+      <div class="copy"><h1 id="title">Как тебе<br>этот блок?</h1>
+        <p>Вспомни последние занятия и расскажи, какими они были для тебя.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <i class="spark one"></i><i class="spark two"></i>
+        <div class="bubble small"><b></b><b></b><b></b></div>
+        <div class="bubble big"><i class="eye left"></i><i class="eye right"></i><i class="smile"></i></div>
+      </div>
+    </section>
+    <noscript>Включи JavaScript в браузере, чтобы заполнить анкету.</noscript>
+    <form id="feedback" hidden>
+      <div class="progress"><span id="counter"></span><span id="sectionName"></span></div>
+      <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <section class="step" aria-labelledby="moodTitle">
+        <h2 tabindex="-1" id="moodTitle">Какое у тебя впечатление?</h2>
+        <p class="hint" id="moodHint">Выбери ответ, который лучше всего описывает твои впечатления от занятий.</p>
+        <fieldset class="moods" aria-labelledby="moodTitle" aria-describedby="moodHint" id="moods"></fieldset>
+      </section>
+      <section class="step" aria-labelledby="memoryTitle" hidden>
+        <h2 tabindex="-1" id="memoryTitle">Вспомни занятия</h2>
+        <p class="hint">Ответь на оба вопроса. Можно коротко.</p>
+        <label for="memory">Что тебе больше всего запомнилось на занятиях?</label>
+        <textarea id="memory" required maxlength="600" rows="2" placeholder="Больше всего мне запомнилось…"></textarea>
+        <label for="favorite">Какая работа или задача тебе понравилась больше всего?</label>
+        <p id="favoriteHint">Напиши, что это было. Почему ты её выбрал?</p>
+        <textarea id="favorite" required aria-describedby="favoriteHint" maxlength="600" rows="3" placeholder="Я выбрал… потому что…"></textarea>
+      </section>
+      <section class="step" aria-labelledby="ideasTitle" hidden>
+        <h2 tabindex="-1" id="ideasTitle">Твои умения и идеи</h2>
+        <label for="skill">Что у тебя теперь получается лучше?</label>
+        <p id="skillHint">Например, что ты можешь сделать или объяснить сам?</p>
+        <textarea id="skill" required aria-describedby="skillHint" maxlength="600" rows="2" placeholder="Теперь я умею…"></textarea>
+        <label for="project">Если бы на следующем занятии можно было сделать что угодно, что бы ты придумал?</label>
+        <p id="projectHint">Это может быть игра, рисунок, сайт, программа или что-то своё. Что твой проект будет делать?</p>
+        <textarea id="project" required aria-describedby="projectHint" maxlength="600" rows="3" placeholder="Я бы придумал…"></textarea>
+      </section>
+      <section class="step" aria-labelledby="changeTitle" hidden>
+        <h2 tabindex="-1" id="changeTitle">Что можно улучшить?</h2>
+        <p class="hint">Если всё было понятно или тебе всё нравится как есть, так и напиши.</p>
+        <label for="difficulty">Что на занятиях давалось тебе трудно?</label>
+        <textarea id="difficulty" required maxlength="600" rows="2" placeholder="Мне было трудно…"></textarea>
+        <label for="wish">Что тебе хотелось бы изменить в занятиях?</label>
+        <textarea id="wish" required maxlength="600" rows="2" placeholder="Мне бы хотелось…"></textarea>
+      </section>
+      <section class="step" aria-labelledby="authorTitle" hidden>
+        <h2 tabindex="-1" id="authorTitle">Чьи это впечатления?</h2>
+        <p class="hint"></p>
+        <div class="fields">
+          <div><label for="student">Твоё имя</label><input id="student" required maxlength="80" placeholder="Как тебя зовут?"></div>
+          <div><label for="office">В каком офисе у тебя занятие?</label>
+            <select id="office" required>
+              <option value="">Выбери офис</option>
+              <option>YC0</option>
+              <option>YC1</option>
+              <option>YC2</option>
+            </select>
+          </div>
+        </div>
+        <details><summary>Посмотреть мои ответы</summary><dl id="review"></dl></details>
+      </section>
+      <p id="status" role="status"></p>
+      <div class="actions">
+        <button type="button" class="back" id="back" hidden>Назад</button>
+        <button type="submit" class="primary" id="next">Дальше</button>
+      </div>
+    </form>
+    <section id="done" class="done" hidden><h2 tabindex="-1">Спасибо за твои впечатления!</h2>
+      <p>Твой ответ записан. Можно закрыть страницу.</p>
+    </section>
+  </main>
+</body>
+</html>
